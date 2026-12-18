@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V Shree Kamalesh — AI Art (2D) Portfolio</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F2EFE9;
+      --text: #1F1E1C;
+      --muted: #6E6A64;
+      --accent: #8C735B;
+      --border: #E2DDD5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: color 0.4s ease;
+    }
+
+    body.dark-scroll {
+      --text: #F2F4F8;
+      --muted: #A9B4C7;
+      --surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #9EC5FF;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 0 52px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-header span {
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+
+    /* ── INFINITE FANNED CARD CAROUSEL ── */
+    .fan-marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 44px 0 56px;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    .fan-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: traverseLoop 26s linear infinite;
+    }
+
+    .fan-marquee:hover .fan-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes traverseLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .fan-card {
+      position: relative;
+      width: 260px;
+      height: 340px;
+      margin-right: -28px; /* Overlapping held-card feel */
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(31, 30, 28, 0.08);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  margin 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .fan-card:nth-child(3n+1) { transform: rotate(-4deg) translateY(6px); }
+    .fan-card:nth-child(3n+2) { transform: rotate(2.5deg) translateY(-6px); }
+    .fan-card:nth-child(3n+3) { transform: rotate(-2deg) translateY(4px); }
+
+    .fan-card:hover {
+      transform: rotate(0deg) scale(1.24) translateY(-16px) !important;
+      z-index: 50;
+      margin-left: 18px;
+      margin-right: 18px;
+      box-shadow: 0 24px 48px rgba(31, 30, 28, 0.22);
+    }
+
+    .fan-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(20, 19, 18, 0.85), transparent);
+      color: #FAF8F5;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .fan-card:hover .card-caption {
+      opacity: 1;
+    }
+
+    .card-caption strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .card-caption span {
+      font-size: 11px;
+      color: #D6CFC7;
+    }
+
+    /* ── CHATGPT FEATURED CARD ── */
+    .chatgpt-showcase {
+      display: flex;
+      justify-content: center;
+      padding: 24px 0 36px;
+    }
+
+    .fan-card.wide-card {
+      width: 480px;
+      height: 320px;
+      margin-right: 0;
+      transform: rotate(-1.5deg);
+    }
+
+    .fan-card.wide-card:hover {
+      transform: rotate(0deg) scale(1.16) translateY(-10px) !important;
+      margin: 0;
+    }
+
+    /* ── PIPELINE ── */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .step-card h3 {
+      font-size: 15.5px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── ANNOTATED BREAKDOWN (CASTLE) ── */
+    .breakdown-wrap {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 340px) 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .callout-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .callout-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      position: relative;
+    }
+
+    .callout-box strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .callout-box p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .callout-left::after {
+      content: "→";
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .callout-right::before {
+      content: "←";
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .breakdown-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(31, 30, 28, 0.12);
+      cursor: pointer;
+    }
+
+    .breakdown-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .breakdown-wrap { grid-template-columns: 1fr; }
+      .callout-left::after, .callout-right::before { display: none; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 44px 0 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    .footer-links a:hover { border-color: var(--text); }
+
+    /* ── LIGHTBOX MODAL ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 18, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: default;
+    }
+
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: #141312;
+    }
+
+    .lightbox-caption {
+      color: #FAF8F5;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .lightbox-caption span {
+      display: block;
+      font-size: 12px;
+      color: #C7BFB5;
+      margin-top: 2px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      background: rgba(250, 248, 245, 0.14);
+      color: #FAF8F5;
+      border: 1px solid rgba(250, 248, 245, 0.25);
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(250, 248, 245, 0.26);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 36px; }
+      nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .fan-card { width: 210px; height: 280px; }
+      .fan-card.wide-card { width: 100%; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="#" class="brand">V Shree Kamalesh</a>
+      <div class="nav-links">
+        <a href="#workflows">Workflows</a>
+        <a href="#comfyui">ComfyUI</a>
+        <a href="#gemini">Gemini</a>
+        <a href="#chatgpt">ChatGPT</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#skills">Skills</a>
+        <a href="Resume_Shree_Kamalesh_Scopely_AI_Art_Intern.html" target="_blank">Resume</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">AI Art (2D) Portfolio — Scopely Royal Lounge Casino</div>
+      <h1>Blending traditional 2D art fundamentals with generative AI pipelines.</h1>
+      <p>
+        I’m V Shree Kamalesh, a Computer Science &amp; Business Systems undergraduate focused on
+        AI-assisted 2D game art, character &amp; UI ideation, and clean post-generation polish.
+        Hover any card below to pause and inspect the full piece.
+      </p>
+    </header>
+
+    <!-- CUSTOM COMFYUI WORKFLOWS SECTION -->
+    <section id="workflows">
+      <div class="section-header">
+        <h2>01 / Custom-Built ComfyUI Workflows</h2>
+        <span>End-to-End Node Graph Architecture (Click to Expand)</span>
+      </div>
+
+      <div class="pipeline-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+        <div class="fan-card wide-card" style="width: 100%; height: 240px; transform: none;">
+          <img src="assets/workflow-01.png" alt="Custom ComfyUI Multi-Pass Workflow" style="object-fit: cover;" />
+          <div class="card-caption" style="opacity: 1;">
+            <strong>Custom Multi-Pass Generation Graph</strong>
+            <span>Self-built ComfyUI node pipeline for controlled sampling &amp; refinement</span>
+          </div>
+        </div>
+
+        <div class="fan-card wide-card" style="width: 100%; height: 240px; transform: none;">
+          <img src="assets/workflow-02.png" alt="Custom ComfyUI Modular Node Architecture" style="object-fit: cover;" />
+          <div class="card-caption" style="opacity: 1;">
+            <strong>Modular Asset Production Workflow</strong>
+            <span>Custom node routing for consistent style, conditioning &amp; batch output</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFLINE MULTIMODAL & PIPELINE CAPABILITIES -->
+    <section id="capabilities">
+      <div class="section-header">
+        <h2>Offline AI Production &amp; Asset Pipelines</h2>
+        <span>100% Local • Stable Diffusion &amp; ComfyUI</span>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="step-card">
+          <div class="step-num">MULTIMODAL / OFFLINE</div>
+          <h3>Images, Video &amp; Audio</h3>
+          <p>
+            Capable of generating 2D images, animated video loops, and audio assets completely offline using local Stable Diffusion &amp; ComfyUI models.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">AUTOMATION / NODES</div>
+          <h3>Custom Asset Pipelines</h3>
+          <p>
+            Build modular ComfyUI node workflows for batch generation, style-consistent conditioning, and automated 2D asset production.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">ART DIRECTION</div>
+          <h3>Controlled Iteration</h3>
+          <p>
+            Combine prompt engineering, negative conditioning, and multi-pass sampling to hit exact lighting, composition, and mobile readability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMFYUI SECTION (INFINITE FAN CAROUSEL) -->
+    <section id="comfyui">
+      <div class="section-header">
+        <h2>02 / ComfyUI — Node-Based Generation</h2>
+        <span>Hover any card to pop &amp; maximize</span>
+      </div>
+
+      <div class="fan-marquee">
+        <div class="fan-track">
+          <!-- Set 1 -->
+          <div class="fan-card">
+            <img src="assets/comfy-01.jpg" alt="Stylized Anime Character" />
+            <div class="card-caption">
+              <strong>Stylized Character Study</strong>
+              <span>ComfyUI • Rim Lighting &amp; Cel Shading</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-02.jpg" alt="Atmospheric Misty Forest Cottage" />
+            <div class="card-caption">
+              <strong>Misty Forest Environment</strong>
+              <span>ComfyUI • Depth &amp; Mood Study</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-03.webp" alt="Celestial Sky Citadel" />
+            <div class="card-caption">
+              <strong>Celestial Sky Citadel</strong>
+              <span>ComfyUI • Architectural Scale &amp; Color</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-04.jpg" alt="Winter Pine Forest" />
+            <div class="card-caption">
+              <strong>Winter Pine Forest</strong>
+              <span>ComfyUI • Cool Palette &amp; Volumetric Light</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-05.jpg" alt="Royal Casino Lounge Interior" />
+            <div class="card-caption">
+              <strong>Royal Lounge Interior</strong>
+              <span>ComfyUI • Warm Chandelier &amp; Perspective</span>
+            </div>
+          </div>
+
+          <!-- Set 2 (Seamless Infinite Loop) -->
+          <div class="fan-card">
+            <img src="assets/comfy-01.jpg" alt="Stylized Anime Character" />
+            <div class="card-caption">
+              <strong>Stylized Character Study</strong>
+              <span>ComfyUI • Rim Lighting &amp; Cel Shading</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-02.jpg" alt="Atmospheric Misty Forest Cottage" />
+            <div class="card-caption">
+              <strong>Misty Forest Environment</strong>
+              <span>ComfyUI • Depth &amp; Mood Study</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-03.webp" alt="Celestial Sky Citadel" />
+            <div class="card-caption">
+              <strong>Celestial Sky Citadel</strong>
+              <span>ComfyUI • Architectural Scale &amp; Color</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-04.jpg" alt="Winter Pine Forest" />
+            <div class="card-caption">
+              <strong>Winter Pine Forest</strong>
+              <span>ComfyUI • Cool Palette &amp; Volumetric Light</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/comfy-05.jpg" alt="Royal Casino Lounge Interior" />
+            <div class="card-caption">
+              <strong>Royal Lounge Interior</strong>
+              <span>ComfyUI • Warm Chandelier &amp; Perspective</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI NANO BANANA SECTION -->
+    <section id="gemini">
+      <div class="section-header">
+        <h2>03 / Gemini Nano Banana — Game UI &amp; Concept Art</h2>
+        <span>Hover any card to pop &amp; maximize • Click to expand</span>
+      </div>
+
+      <div class="fan-marquee">
+        <div class="fan-track">
+          <!-- Set 1 -->
+          <div class="fan-card wide-card" style="width: 340px; height: 220px;">
+            <img src="assets/gemini-01.webp" alt="Ruby Treasure Chest Concept" />
+            <div class="card-caption">
+              <strong>Ruby Treasure Chest</strong>
+              <span>Gemini Nano Banana • Stylized Prop &amp; Glow</span>
+            </div>
+          </div>
+          <div class="fan-card wide-card" style="width: 340px; height: 220px;">
+            <img src="assets/gemini-02.webp" alt="Royal Lounge Casino UI Scenes" />
+            <div class="card-caption">
+              <strong>Royal Lounge Casino UI</strong>
+              <span>Gemini Nano Banana • Lobby, Bonus Wheel &amp; Shop</span>
+            </div>
+          </div>
+          <div class="fan-card wide-card" style="width: 340px; height: 220px;">
+            <img src="assets/gemini-03.webp" alt="Golden Hour Landscape" />
+            <div class="card-caption">
+              <strong>Golden Hour Vista</strong>
+              <span>Gemini Nano Banana • Atmospheric Color Key</span>
+            </div>
+          </div>
+
+          <!-- Set 2 (Seamless Infinite Loop) -->
+          <div class="fan-card wide-card" style="width: 340px; height: 220px;">
+            <img src="assets/gemini-01.webp" alt="Ruby Treasure Chest Concept" />
+            <div class="card-caption">
+              <strong>Ruby Treasure Chest</strong>
+              <span>Gemini Nano Banana • Stylized Prop &amp; Glow</span>
+            </div>
+          </div>
+          <div class="fan-card wide-card" style="width: 340px; height: 220px;">
+            <img src="assets/gemini-02.webp" alt="Royal Lounge Casino UI Scenes" />
+            <div class="card-caption">
+              <strong>Royal Lounge Casino UI</strong>
+              <span>Gemini Nano Banana • Lobby, Bonus Wheel &amp; Shop</span>
+            </div>
+          </div>
+          <div class="fan-card wide-card" style="width: 340px; height: 220px;">
+            <img src="assets/gemini-03.webp" alt="Golden Hour Landscape" />
+            <div class="card-caption">
+              <strong>Golden Hour Vista</strong>
+              <span>Gemini Nano Banana • Atmospheric Color Key</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATGPT SECTION -->
+    <section id="chatgpt">
+      <div class="section-header">
+        <h2>04 / ChatGPT — UI, Emblems &amp; Card Systems</h2>
+        <span>Hover any card to pop &amp; maximize • Click to expand</span>
+      </div>
+
+      <div class="fan-marquee">
+        <div class="fan-track">
+          <!-- Set 1 -->
+          <div class="fan-card">
+            <img src="assets/chatgpt-01.jpg" alt="Royal Lounge Casino UI Icon Sheet" />
+            <div class="card-caption">
+              <strong>Royal Lounge Iconography</strong>
+              <span>ChatGPT • 2D Props, Chips &amp; Cards</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-02.jpg" alt="Minimalist Duo Emblem Exploration" />
+            <div class="card-caption">
+              <strong>20-Style Emblem Sheet</strong>
+              <span>ChatGPT • Silhouette, Line Art &amp; Badge</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-03.jpg" alt="Character Badge & Sticker Variants" />
+            <div class="card-caption">
+              <strong>Character Badge Variants</strong>
+              <span>ChatGPT • Chibi, Monogram &amp; Emblem</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-04.jpg" alt="TCG Rarity Card System" />
+            <div class="card-caption">
+              <strong>TCG Rarity Card System</strong>
+              <span>ChatGPT • Common to Legendary Holo</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-05.jpg" alt="Bloodthirsty Cactus Mob Sheet" />
+            <div class="card-caption">
+              <strong>Bloodthirsty Cactus</strong>
+              <span>ChatGPT • Elite Mob Turnaround &amp; Loot</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-06.jpg" alt="Duskgrazer Elk Wildlife Sheet" />
+            <div class="card-caption">
+              <strong>Duskgrazer Elk</strong>
+              <span>ChatGPT • Creature Model Sheet &amp; Drops</span>
+            </div>
+          </div>
+
+          <!-- Set 2 (Seamless Infinite Loop) -->
+          <div class="fan-card">
+            <img src="assets/chatgpt-01.jpg" alt="Royal Lounge Casino UI Icon Sheet" />
+            <div class="card-caption">
+              <strong>Royal Lounge Iconography</strong>
+              <span>ChatGPT • 2D Props, Chips &amp; Cards</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-02.jpg" alt="Minimalist Duo Emblem Exploration" />
+            <div class="card-caption">
+              <strong>20-Style Emblem Sheet</strong>
+              <span>ChatGPT • Silhouette, Line Art &amp; Badge</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-03.jpg" alt="Character Badge & Sticker Variants" />
+            <div class="card-caption">
+              <strong>Character Badge Variants</strong>
+              <span>ChatGPT • Chibi, Monogram &amp; Emblem</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-04.jpg" alt="TCG Rarity Card System" />
+            <div class="card-caption">
+              <strong>TCG Rarity Card System</strong>
+              <span>ChatGPT • Common to Legendary Holo</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-05.jpg" alt="Bloodthirsty Cactus Mob Sheet" />
+            <div class="card-caption">
+              <strong>Bloodthirsty Cactus</strong>
+              <span>ChatGPT • Elite Mob Turnaround &amp; Loot</span>
+            </div>
+          </div>
+          <div class="fan-card">
+            <img src="assets/chatgpt-06.jpg" alt="Duskgrazer Elk Wildlife Sheet" />
+            <div class="card-caption">
+              <strong>Duskgrazer Elk</strong>
+              <span>ChatGPT • Creature Model Sheet &amp; Drops</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ART FUNDAMENTALS & PROMPT BREAKDOWN -->
+    <section id="breakdown">
+      <div class="section-header">
+        <h2>Art Direction &amp; Prompt Breakdown</h2>
+        <span>How the Celestial Citadel Was Engineered</span>
+      </div>
+
+      <div class="breakdown-wrap">
+        <div class="callout-col">
+          <div class="callout-box callout-left">
+            <strong>01 / Lighting &amp; Atmosphere</strong>
+            <p>Prompted warm-cool contrast—golden sunlit clouds against deep twilight blues—to create instant depth and focal glow.</p>
+          </div>
+          <div class="callout-box callout-left">
+            <strong>02 / Composition &amp; Scale</strong>
+            <p>Framed vertical spires off-center with layered foreground domes to establish monumental architectural scale.</p>
+          </div>
+        </div>
+
+        <div class="breakdown-img fan-card" style="width: 100%; height: auto; margin: 0; transform: none;">
+          <img src="assets/comfy-03.webp" alt="Celestial Sky Citadel Breakdown" />
+          <div class="card-caption" style="opacity: 1;">
+            <strong>Celestial Sky Citadel</strong>
+            <span>Click to inspect full resolution</span>
+          </div>
+        </div>
+
+        <div class="callout-col">
+          <div class="callout-box callout-right">
+            <strong>03 / Background Layering</strong>
+            <p>Separated mid-ground towers from distant cloud banks using atmospheric perspective and soft rim-light prompts.</p>
+          </div>
+          <div class="callout-box callout-right">
+            <strong>04 / Negative Conditioning</strong>
+            <p>Filtered out clutter, distorted geometry, and artifacts via negative prompts + multi-pass ComfyUI sampling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALPHA EXTRACTION & VFX MATTING SECTION -->
+    <section id="matting">
+      <div class="section-header">
+        <h2>Alpha Extraction &amp; VFX Matting</h2>
+        <span>Non-Destructive Cutout • De-Haloed Transparent PNG</span>
+      </div>
+
+      <div class="pipeline-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; margin-bottom: 24px;">
+        <div class="fan-card" style="width: 100%; height: 420px; margin: 0; transform: none;">
+          <img src="assets/cutout-before.jpg" alt="Original Scene with Buildings and Sky" style="object-fit: cover;" />
+          <div class="card-caption" style="opacity: 1;">
+            <strong>Before — Original Scene</strong>
+            <span>Character + red VFX + gray buildings &amp; white sky</span>
+          </div>
+        </div>
+
+        <div class="fan-card" style="width: 100%; height: 420px; margin: 0; transform: none; background-color: #ffffff;">
+          <img src="assets/cutout-after.png" alt="Extracted Clean Cutout" style="object-fit: cover;" />
+          <div class="card-caption" style="opacity: 1;">
+            <strong>After — Clean Cutout</strong>
+            <span>Character + red energy streaks preserved, zero white halo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="step-card">
+          <div class="step-num">01 / SUBJECT MASKING</div>
+          <h3>Anime Segmentation</h3>
+          <p>
+            Isolated the character non-destructively using an anime-tuned segmentation model without redrawing or altering her silhouette.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02 / VFX RETENTION</div>
+          <h3>Color-Keyed Energy Streaks</h3>
+          <p>
+            Preserved the crimson blade and flying energy streaks by selectively retaining high-red-channel pixels while stripping gray buildings and white sky.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03 / DE-HALOING</div>
+          <h3>Color Decontamination</h3>
+          <p>
+            Pulled residual white bleed out of semi-transparent red edges so the streaks composite cleanly onto any dark or colored game background.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section id="pipeline">
+      <div class="section-header">
+        <h2>05 / AI-Assisted 2D Pipeline</h2>
+        <span>Iterative &amp; Art-Directed</span>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="step-card">
+          <div class="step-num">01 / IDEATION</div>
+          <h3>Concept &amp; Composition</h3>
+          <p>
+            Start with clear lighting, silhouette, and color-key intent before building prompts or node graphs.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02 / GENERATION</div>
+          <h3>ComfyUI &amp; ChatGPT</h3>
+          <p>
+            Use ComfyUI node workflows for controlled character/environment renders and ChatGPT for cohesive 2D prop sheets.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03 / POLISH</div>
+          <h3>Photoshop &amp; Engine Prep</h3>
+          <p>
+            Refine edges, anatomy, and value contrast in Photoshop to deliver clean, Unity-ready 2D game assets.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & STACK SECTION -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Skills &amp; Technical Stack</h2>
+        <span>2D Art + Offline AI + Game Dev</span>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="step-card">
+          <div class="step-num">01 / GENERATIVE AI</div>
+          <h3>Offline &amp; Cloud Pipelines</h3>
+          <p>
+            ComfyUI (Custom Node Workflows), Stable Diffusion (Offline Images, Video &amp; Audio), ChatGPT, Gemini Nano Banana, ControlNet, Multi-Pass Sampling &amp; Negative Conditioning.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02 / ART FUNDAMENTALS</div>
+          <h3>2D Visual Direction</h3>
+          <p>
+            Composition &amp; Focal Hierarchy, Lighting &amp; Value Control, Color Theory &amp; Palette Harmony, Silhouette Readability, Mobile Game UI/Iconography &amp; Concept Mashups.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03 / POLISH &amp; ENGINE</div>
+          <h3>Production &amp; Tooling</h3>
+          <p>
+            Adobe Photoshop (Paintover, In-Painting &amp; Artifact Cleanup), Unity 2D Asset Integration (Basics), Blender 3D Blockouts (Exposure), Python Automation &amp; Agile Documentation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>V Shree Kamalesh — Chennai, India (Open to Bangalore Hybrid)</div>
+      <div class="footer-links">
+        <a href="Resume_Shree_Kamalesh_Scopely_AI_Art_Intern.html" target="_blank">Resume / CV</a>
+        <a href="mailto:shreekamalesh167@gmail.com">shreekamalesh167@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shree-kamalesh-v" target="_blank">LinkedIn</a>
+        <a href="https://github.com/SHREE167" target="_blank">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxSub"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxSub = document.getElementById('lightboxSub');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.fan-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const title = card.querySelector('.card-caption strong')?.textContent || '';
+        const sub = card.querySelector('.card-caption span')?.textContent || '';
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxTitle.textContent = title;
+        lightboxSub.textContent = sub;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    lightbox.addEventListener('click', closeLightbox);
+    lightboxClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Scroll-driven background transition: Warm White -> Bluish Blue -> Black Night
+    function lerp(a, b, t) {
+      return Math.round(a + (b - a) * t);
+    }
+
+    function updateScrollTheme() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const p = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+
+      // Stops: 0.0 = #FAF8F5 (250,248,245), 0.5 = #1B2A4A (27,42,74), 1.0 = #0B0D12 (11,13,18)
+      let r, g, b;
+      if (p < 0.5) {
+        const t = p / 0.5;
+        r = lerp(250, 27, t);
+        g = lerp(248, 42, t);
+        b = lerp(245, 74, t);
+      } else {
+        const t = (p - 0.5) / 0.5;
+        r = lerp(27, 11, t);
+        g = lerp(42, 13, t);
+        b = lerp(74, 18, t);
+      }
+
+      document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      document.body.classList.toggle('dark-scroll', p > 0.25);
+    }
+
+    window.addEventListener('scroll', updateScrollTheme, { passive: true });
+    updateScrollTheme();
+  </script>
+</body>
+</html>
