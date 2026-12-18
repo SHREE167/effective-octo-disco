@@ -1,225 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>V Shree Kamalesh — Scopely AI Art (2D) Intern Resume</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 10px;
-      line-height: 1.44;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      line-height: 1.42;
       color: #000000;
-      background: #f5f5f5;
-      padding: 16px 8px;
+      background: #f4f4f4;
+      padding: 20px 5px;
     }
 
     .page {
       max-width: 800px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 28px 34px;
-      min-height: 1050px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 1060px;
       border: 1px solid #d4d4d4;
     }
 
-    /* ── HEADER ── */
-    .header {
-      border-bottom: 1.5px solid #000000;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
+    /* ── LEFT COLUMN ── */
+    .left-col {
+      background-color: #FAF9F6;
+      border-right: 1px solid #d4d4d4;
+      padding: 24px 18px;
     }
 
-    .name {
-      font-size: 22px;
+    .name-heading {
+      font-family: 'Georgia', serif;
+      font-size: 23px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      color: #000000;
+      line-height: 1.12;
       text-transform: uppercase;
-      color: #000000;
-      line-height: 1.1;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
     }
 
-    .role-sub {
-      font-size: 10.5px;
-      font-style: italic;
-      color: #000000;
-      margin-top: 4px;
+    .contact-list {
+      list-style: none;
+      margin-bottom: 20px;
     }
-
-    .contact {
-      text-align: right;
-      font-size: 9.2px;
-      line-height: 1.5;
+    .contact-list li {
+      margin-bottom: 7px;
       color: #000000;
+      font-size: 9.5px;
+      word-break: break-word;
     }
-
-    .contact a {
+    .contact-list a {
       color: #000000;
       text-decoration: none;
       border-bottom: 0.5px solid #000000;
     }
 
-    /* ── SECTIONS ── */
-    .section {
-      margin-bottom: 13px;
-    }
-
-    .section-title {
+    .sidebar-h2 {
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
+      color: #000000;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+    .sidebar-h2:first-of-type { margin-top: 0; }
+
+    .edu-item { margin-bottom: 10px; }
+    .edu-degree { font-weight: 700; color: #000000; font-size: 10px; }
+    .edu-school { font-style: italic; color: #000000; font-size: 9.2px; margin: 2px 0; }
+    .edu-date { color: #000000; font-size: 9px; }
+
+    .skill-group { margin-bottom: 10px; }
+    .skill-title { font-style: italic; font-weight: 700; font-size: 9.5px; margin-bottom: 2px; color: #000000; }
+    .skill-list { font-size: 9.2px; color: #000000; line-height: 1.45; }
+
+    /* ── RIGHT COLUMN ── */
+    .right-col {
+      padding: 26px 24px;
+    }
+
+    .role-banner {
+      font-size: 11px;
+      font-style: italic;
       color: #000000;
       border-bottom: 1px solid #000000;
-      padding-bottom: 2px;
-      margin-bottom: 7px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
     }
 
-    p {
-      font-size: 9.8px;
+    .main-h2 {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #000000;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 10px;
+      margin-top: 16px;
+    }
+    .main-h2:first-of-type { margin-top: 0; }
+
+    .summary-p {
+      font-size: 10px;
       color: #000000;
       text-align: justify;
+      margin-bottom: 10px;
     }
 
-    /* ── EDUCATION ── */
-    .edu-row {
+    .exp-item { margin-bottom: 12px; }
+    .exp-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 4px;
-      font-size: 9.6px;
+      margin-bottom: 3px;
     }
+    .exp-title { font-weight: 700; font-size: 10.5px; color: #000000; }
+    .exp-meta { font-style: italic; font-size: 9.2px; color: #000000; }
 
-    .edu-left { color: #000000; }
-    .edu-right { font-style: italic; color: #000000; white-space: nowrap; }
-
-    /* ── SKILLS ── */
-    .skill-row {
-      margin-bottom: 4px;
-      font-size: 9.6px;
-    }
-
-    .skill-label {
-      font-style: italic;
-      font-weight: 700;
-    }
-
-    /* ── PROJECTS / EXPERIENCE ── */
-    .item {
-      margin-bottom: 9px;
-    }
-
-    .item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 2px;
-    }
-
-    .item-title {
-      font-size: 10px;
-      font-weight: 700;
-      color: #000000;
-    }
-
-    .item-meta {
-      font-size: 9.2px;
-      font-style: italic;
-      color: #000000;
-    }
-
-    ul {
-      padding-left: 16px;
-      margin-top: 2px;
-    }
-
+    ul { padding-left: 15px; }
     li {
-      font-size: 9.5px;
-      margin-bottom: 2.5px;
+      font-size: 9.7px;
+      margin-bottom: 3.5px;
       color: #000000;
     }
 
     @media print {
       body { background: #ffffff; padding: 0; }
-      .page { border: none; padding: 18px 24px; min-height: auto; }
+      .page { box-shadow: none; border: none; min-height: auto; }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <!-- HEADER -->
-    <header class="header">
-      <div>
-        <div class="name">V Shree Kamalesh</div>
-        <div class="role-sub">AI Art (2D) Intern Candidate — Scopely Royal Lounge Casino (Bangalore Hybrid)</div>
-      </div>
-      <div class="contact">
-        <div><a href="mailto:shreekamalesh167@gmail.com">shreekamalesh167@gmail.com</a> | +91 82207 10321</div>
-        <div>Chennai, India (Available Full-Time Jan 2027, Open to Bangalore)</div>
-        <div>
-          <a href="https://github.com/SHREE167" target="_blank">github.com/SHREE167</a> |
-          <a href="https://www.linkedin.com/in/shree-kamalesh-v" target="_blank">linkedin.com/in/shree-kamalesh-v</a> |
-          <a href="https://www.kaggle.com/vshreekamalesh" target="_blank">kaggle.com/vshreekamalesh</a>
-        </div>
-      </div>
-    </header>
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-col">
+      <div class="name-heading">V Shree<br>Kamalesh</div>
 
-    <!-- SUMMARY -->
-    <section class="section">
-      <div class="section-title">Profile</div>
-      <p>
-        Computer Science &amp; Business Systems undergraduate (<strong>CGPA: 7.95 / 10.0</strong>, <em>zero active backlogs</em>) combining traditional 2D visual fundamentals with <strong>offline generative AI pipelines</strong>. Experienced in building custom <em>ComfyUI</em> node workflows for local image, video, and audio generation, designing cohesive mobile game UI/iconography, and performing non-destructive <em>Photoshop</em> refinement and alpha-channel de-haloing for game-ready 2D assets.
+      <ul class="contact-list">
+        <li><a href="mailto:shreekamalesh167@gmail.com">shreekamalesh167@gmail.com</a></li>
+        <li>+91 82207 10321</li>
+        <li>Chennai, India (<em>Open to Bangalore Hybrid</em>)</li>
+        <li><a href="https://github.com/SHREE167" target="_blank">github.com/SHREE167</a></li>
+        <li><a href="https://www.linkedin.com/in/shree-kamalesh-v" target="_blank">linkedin.com/in/shree-kamalesh-v</a></li>
+        <li><a href="https://www.kaggle.com/vshreekamalesh" target="_blank">kaggle.com/vshreekamalesh</a></li>
+      </ul>
+
+      <div class="sidebar-h2">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">B.Tech — CSBS</div>
+        <div class="edu-school">Panimalar Engineering College (Anna University)</div>
+        <div class="edu-date">2023 – 2027 | <strong>CGPA: 7.95 / 10.0</strong></div>
+        <div class="edu-date"><em>Zero Active Backlogs</em></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Class XII (CBSE)</div>
+        <div class="edu-school">Aditiya Vidhya Ashram</div>
+        <div class="edu-date">2023 | 67.0%</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Class X (CBSE)</div>
+        <div class="edu-school">Aditiya Vidhya Ashram</div>
+        <div class="edu-date">2021 | 76.0%</div>
+      </div>
+
+      <div class="sidebar-h2">Capabilities</div>
+      <div class="skill-group">
+        <div class="skill-title">Generative AI &amp; Offline</div>
+        <div class="skill-list"><strong>ComfyUI</strong> (<em>custom node workflows</em>), <strong>Stable Diffusion</strong> (<em>offline images, video &amp; audio</em>), ChatGPT, Gemini, ControlNet.</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-title">2D Art Fundamentals</div>
+        <div class="skill-list"><em>Composition, lighting, color theory, silhouette readability</em>, mobile game UI &amp; iconography, TCG card systems.</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-title">Polish &amp; Engine</div>
+        <div class="skill-list"><strong>Adobe Photoshop</strong> (<em>paintover, in-painting, alpha de-haloing</em>), Unity 2D (<em>basics</em>), Blender (<em>exposure</em>), Python, Git.</div>
+      </div>
+
+      <div class="sidebar-h2">Certifications</div>
+      <div class="skill-list">
+        <strong>NASSCOM FutureSkills Prime Gold</strong> (<em>98/100</em>)<br>
+        <strong>NPTEL IIT Madras</strong> (<em>Elite</em>)
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN COLUMN -->
+    <main class="right-col">
+      <div class="role-banner">AI Art (2D) Intern Candidate — Scopely Royal Lounge Casino (Bangalore Hybrid)</div>
+
+      <div class="main-h2">Profile</div>
+      <p class="summary-p">
+        Computer Science &amp; Business Systems undergraduate combining <em>traditional 2D visual fundamentals</em> with <strong>offline generative AI pipelines</strong>. Experienced in building custom <em>ComfyUI</em> node workflows for local image, video, and audio generation, designing cohesive mobile game UI/iconography, and performing non-destructive <em>Photoshop</em> refinement and alpha-channel de-haloing for game-ready 2D assets.
       </p>
-    </section>
 
-    <!-- EDUCATION -->
-    <section class="section">
-      <div class="section-title">Education</div>
-      <div class="edu-row">
-        <div class="edu-left"><strong>B.Tech in Computer Science &amp; Business Systems</strong> — Panimalar Engineering College (Anna University)</div>
-        <div class="edu-right">2023 – 2027 | <strong>CGPA: 7.95 / 10.0</strong></div>
-      </div>
-      <div class="edu-row">
-        <div class="edu-left">Class XII (CBSE) — Aditiya Vidhya Ashram, Pondicherry</div>
-        <div class="edu-right">2023 | 67.0%</div>
-      </div>
-      <div class="edu-row">
-        <div class="edu-left">Class X (CBSE) — Aditiya Vidhya Ashram, Pondicherry</div>
-        <div class="edu-right">2021 | 76.0%</div>
-      </div>
-    </section>
+      <div class="main-h2">AI Art &amp; Pipeline Projects</div>
 
-    <!-- SKILLS -->
-    <section class="section">
-      <div class="section-title">Technical &amp; Artistic Capabilities</div>
-      <div class="skill-row">
-        <span class="skill-label">Generative AI &amp; Offline Pipelines:</span>
-        <strong>ComfyUI</strong> (<em>custom node graphs, multi-pass sampling, negative conditioning</em>), <strong>Stable Diffusion</strong> (<em>100% offline image, video, and audio generation</em>), ChatGPT, Gemini, ControlNet.
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">2D Art &amp; Game Design:</span>
-        <em>Composition &amp; focal hierarchy, lighting &amp; value control, color theory, silhouette readability</em>, mobile game UI/iconography, TCG card rarity systems, concept mashups.
-      </div>
-      <div class="skill-row">
-        <span class="skill-label">Post-Processing &amp; Engine Tooling:</span>
-        <strong>Adobe Photoshop</strong> (<em>paintover, in-painting, alpha extraction, de-haloing</em>), Unity 2D asset integration (<em>basics</em>), Blender 3D blockouts (<em>exposure</em>), Python automation, Git.
-      </div>
-    </section>
-
-    <!-- SELECTED AI ART & PIPELINE PROJECTS -->
-    <section class="section">
-      <div class="section-title">AI Art &amp; Asset Pipeline Projects</div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="item-title">Custom ComfyUI Node Workflows &amp; Offline Multimodal Generation</span>
-          <span class="item-meta">ComfyUI • Stable Diffusion • Local Pipeline</span>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Custom ComfyUI Node Workflows &amp; Offline Multimodal Generation</span>
+          <span class="exp-meta">ComfyUI • Stable Diffusion</span>
         </div>
         <ul>
           <li>Architected modular, multi-pass <em>ComfyUI</em> node graphs from scratch to control sampling, conditioning, and batch 2D asset output completely offline.</li>
@@ -227,10 +216,10 @@
         </ul>
       </div>
 
-      <div class="item">
-        <div class="item-head">
-          <span class="item-title">Royal Lounge Casino UI, Iconography &amp; TCG Card Systems</span>
-          <span class="item-meta">ChatGPT • Gemini • Mobile Game 2D Assets</span>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Royal Lounge Casino UI, Iconography &amp; TCG Card Systems</span>
+          <span class="exp-meta">ChatGPT • Gemini • 2D Game Assets</span>
         </div>
         <ul>
           <li>Designed cohesive 2D mobile game prop sheets (<em>crowns, chips, cards, slot machines, treasure chests</em>) calibrated for high-contrast readability at mobile scale.</li>
@@ -238,10 +227,10 @@
         </ul>
       </div>
 
-      <div class="item">
-        <div class="item-head">
-          <span class="item-title">Non-Destructive Alpha Extraction &amp; VFX Matting</span>
-          <span class="item-meta">Segmentation • Color-Keying • De-Haloing</span>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Non-Destructive Alpha Extraction &amp; VFX Matting</span>
+          <span class="exp-meta">Segmentation • Color-Keying • De-Haloing</span>
         </div>
         <ul>
           <li>Extracted anime character sprites non-destructively using segmentation models while selectively retaining <em>high-red-channel blade and energy VFX streaks</em>.</li>
@@ -249,25 +238,21 @@
         </ul>
       </div>
 
-      <div class="item">
-        <div class="item-head">
-          <span class="item-title">Automated Data &amp; Workflow Engineering (StoryCanon / DuckDB ETL)</span>
-          <span class="item-meta">Python • Automation • Documentation</span>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Automated Data &amp; Workflow Engineering (StoryCanon / DuckDB ETL)</span>
+          <span class="exp-meta">Python • Automation • Documentation</span>
         </div>
         <ul>
           <li>Engineered deterministic state-transition workflows and automated <em>150,000+ record</em> Python/DuckDB pipelines, demonstrating structured pipeline thinking and documentation rigor.</li>
         </ul>
       </div>
-    </section>
 
-    <!-- CERTIFICATIONS -->
-    <section class="section">
-      <div class="section-title">Certifications &amp; Availability</div>
+      <div class="main-h2">Availability</div>
       <ul>
-        <li><strong>NASSCOM FutureSkills Prime Gold</strong> (<em>98/100</em>) &amp; <strong>NPTEL IIT Madras</strong> (<em>Elite Category</em>).</li>
         <li>Eligible for college <em>No Objection Certificate (NOC)</em> for <strong>full-time 40-hr/week hybrid internship</strong> starting <strong>January 2027</strong> in Bangalore.</li>
       </ul>
-    </section>
+    </main>
   </div>
 </body>
 </html>
